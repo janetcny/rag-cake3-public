@@ -1,0 +1,35 @@
+# Secrets
+.env
+
+# Vector store
+chroma_db/
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ipynb_checkpoints/
+
+workshops/.devloop-recovery-*/
+
+# Outputs
+results/
+*.log
+
+# Vector index artifacts
+vectors.npz
+*.npz
+
+
+# Local corpus and generated experiment material
+corpus/
+experiments/
+*.npz
+
+.rag-cake3/

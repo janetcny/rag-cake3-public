@@ -1,0 +1,369 @@
+{
+  "lessons": [
+    {
+      "id": "00",
+      "path": "workshops/00_orientation_and_python.ipynb",
+      "status": "implemented",
+      "exercises": [
+        {
+          "id": "decode-hit",
+          "cell": "exercise-hit",
+          "solution": "solution-hit",
+          "reference": "00-hit-reference",
+          "inputs": {
+            "hit": {
+              "text": "Fixture body",
+              "metadata": {
+                "rel_path": "example.md",
+                "target": "2201"
+              },
+              "distance": 0.25
+            }
+          },
+          "check": "assert result == {'path': 'example.md', 'similarity': 0.75}"
+        },
+        {
+          "id": "target-filter",
+          "cell": "exercise-filter",
+          "solution": "solution-filter",
+          "reference": "00-filter-reference",
+          "inputs": {
+            "rows": [
+              {
+                "rel_path": "a.md",
+                "target": "2201"
+              },
+              {
+                "rel_path": "b.md",
+                "target": "common"
+              },
+              {
+                "rel_path": "c.md",
+                "target": "9999"
+              }
+            ],
+            "target": "2201"
+          },
+          "check": "assert result == ['a.md']"
+        },
+        {
+          "id": "missing-requirement",
+          "cell": "exercise-gaps",
+          "solution": "solution-gaps",
+          "reference": "00-gap-reference",
+          "inputs": {
+            "required": [
+              "compute.exp",
+              "compute.teleport"
+            ],
+            "available": [
+              "compute.exp",
+              "compute.add"
+            ]
+          },
+          "check": "assert result == ['compute.teleport']"
+        }
+      ]
+    },
+    {
+      "id": "01",
+      "path": "workshops/01_loading_documents.ipynb",
+      "status": "implemented",
+      "exercises": [
+        {
+          "id": "classify-paths",
+          "cell": "exercise-classify",
+          "solution": "solution-classify",
+          "reference": "01-classification",
+          "inputs": {
+            "paths": [
+              "README.md",
+              "cookbook/recipe.md",
+              "api/2201/NAV.md",
+              "api/2201/vector/exp.md",
+              "api/9999/vector/exp.md"
+            ]
+          },
+          "check": "assert result == [['root', 'common', None], ['cookbook', 'common', None], ['api', '2201', None], ['api', '2201', 'vector'], ['api', '9999', 'vector']]"
+        },
+        {
+          "id": "eligible-paths",
+          "cell": "exercise-scope",
+          "solution": "solution-scope",
+          "reference": "01-scope-and-guides",
+          "inputs": {
+            "paths": [
+              "README.md",
+              "api/2201/NAV.md",
+              "api/9999/vector/claims-2201.md",
+              "_meta/notes.md",
+              "api/2201/_meta/internal.md",
+              "cookbook/recipe.md"
+            ],
+            "targets": [
+              "2201",
+              "common"
+            ]
+          },
+          "check": "assert result == ['README.md', 'api/2201/NAV.md', 'cookbook/recipe.md']"
+        },
+        {
+          "id": "normalize-head",
+          "cell": "exercise-keys",
+          "solution": "solution-keys",
+          "reference": "01-head-normalization",
+          "inputs": {
+            "bodies": {
+              "scalar": "```yaml\nselection_keys: compute.exp\n```",
+              "mixed": "```yaml\nselection_keys: [\" compute.add \", \"\", compute.add, 7, null]\n```",
+              "mapping": "```yaml\nselection_keys: {wrong: shape}\n```",
+              "absent": "# Plain page",
+              "malformed": "```yaml\nselection_keys: [\n```",
+              "not_mapping": "```yaml\n- compute.exp\n```"
+            }
+          },
+          "check": "assert all(chr(10) in body for name, body in inputs['bodies'].items() if name != 'absent'); assert result == {'scalar': ['compute.exp'], 'mixed': ['compute.add', 'compute.add', '7', 'None'], 'mapping': [], 'absent': [], 'malformed': [], 'not_mapping': []}"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "path": "workshops/03_embedding_text.ipynb",
+      "status": "implemented",
+      "exercises": [
+        {
+          "id": "normalize-rows",
+          "cell": "exercise-unit",
+          "solution": "solution-unit",
+          "reference": "03-unit-rows",
+          "inputs": {
+            "rows": [
+              [
+                3,
+                4
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          "check": "import numpy as np; assert np.asarray(result).shape == (3, 2); assert np.allclose(result, [[.6, .8], [0, 0], [.6, .8]])"
+        },
+        {
+          "id": "prefix-pairs",
+          "cell": "exercise-prefix",
+          "solution": "solution-prefix",
+          "reference": "03-prefix-contract",
+          "inputs": {
+            "table": {
+              "intfloat/e5": [
+                "query: ",
+                "passage: "
+              ],
+              "BAAI/bge-m3": [
+                "",
+                ""
+              ]
+            },
+            "requests": [
+              [
+                "intfloat/e5-small",
+                "exp",
+                "Apply exp."
+              ],
+              [
+                "BAAI/bge-m3",
+                "exp",
+                "Apply exp."
+              ],
+              [
+                "unknown-model",
+                "exp",
+                "Apply exp."
+              ]
+            ]
+          },
+          "check": "assert result == [['query: exp', 'passage: Apply exp.'], ['exp', 'Apply exp.'], ['exp', 'Apply exp.']]"
+        },
+        {
+          "id": "ordered-batches",
+          "cell": "exercise-batches",
+          "solution": "solution-batches",
+          "reference": "03-voyage-batches",
+          "inputs": {
+            "texts": [
+              "a",
+              "bb",
+              "ccc",
+              "dddd",
+              "eeeee"
+            ],
+            "batch_size": 2
+          },
+          "check": "assert result == [['a', 'bb'], ['ccc', 'dddd'], ['eeeee']]; assert [text for batch in result for text in batch] == inputs['texts']"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "path": "workshops/04_numpy_index_and_search.ipynb",
+      "status": "implemented",
+      "exercises": [
+        {
+          "id": "aligned-rows",
+          "cell": "exercise-alignment",
+          "solution": "solution-alignment",
+          "reference": "04-alignment",
+          "inputs": {
+            "vectors": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "texts": [
+              "exp",
+              "add"
+            ],
+            "paths": [
+              "a.md",
+              "b.md"
+            ]
+          },
+          "check": "assert result == [{'row': 0, 'vector': [1, 0], 'text': 'exp', 'path': 'a.md'}, {'row': 1, 'vector': [0, 1], 'text': 'add', 'path': 'b.md'}]"
+        },
+        {
+          "id": "eligible-ranking",
+          "cell": "exercise-ranking",
+          "solution": "solution-ranking",
+          "reference": "04-ranking",
+          "inputs": {
+            "scores": [
+              0.2,
+              0.9,
+              0.5,
+              0.8
+            ],
+            "eligible": [
+              0,
+              2,
+              3
+            ],
+            "k": 2
+          },
+          "check": "assert result == [3, 2]"
+        },
+        {
+          "id": "equality-filters",
+          "cell": "exercise-filter",
+          "solution": "solution-filter",
+          "reference": "04-filtering",
+          "inputs": {
+            "metas": [
+              {
+                "target": "common",
+                "selection_keys": "|compute.exp|compute.add|"
+              },
+              {
+                "target": "2201",
+                "selection_keys": "|compute.exp|"
+              }
+            ],
+            "requests": [
+              {
+                "target": "common"
+              },
+              {
+                "selection_keys": "|compute.exp|"
+              },
+              {
+                "target": {
+                  "$in": [
+                    "common",
+                    "2201"
+                  ]
+                }
+              },
+              {},
+              {
+                "missing": null
+              }
+            ]
+          },
+          "check": "assert result == [[0], [1], [], [0, 1], [0, 1]]"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "path": "workshops/07_generation.ipynb",
+      "status": "implemented",
+      "exercises": [
+        {
+          "id": "context-header",
+          "cell": "exercise-context",
+          "solution": "solution-context",
+          "reference": "07-context",
+          "inputs": {
+            "hit": {
+              "text": "Fixture body.",
+              "metadata": {
+                "rel_path": "notes.md",
+                "heading_trail": "Guide"
+              }
+            }
+          },
+          "check": "assert result == '[1] notes.md\\n    section: Guide\\n    target: ?  evidence: unstated\\n\\nFixture body.'"
+        },
+        {
+          "id": "text-blocks",
+          "cell": "exercise-parse",
+          "solution": "solution-parse",
+          "reference": "07-parsing",
+          "inputs": {
+            "blocks": [
+              {
+                "type": "text",
+                "text": "First."
+              },
+              {
+                "type": "tool_use",
+                "id": "no-text-field"
+              },
+              {
+                "type": "text",
+                "text": "Second."
+              }
+            ]
+          },
+          "check": "assert result == 'First.Second.'"
+        },
+        {
+          "id": "ordered-sources",
+          "cell": "exercise-sources",
+          "solution": "solution-sources",
+          "reference": "07-sources",
+          "inputs": {
+            "paths": [
+              "b.md",
+              "a.md",
+              "b.md",
+              "",
+              "a.md"
+            ]
+          },
+          "check": "assert result == ['b.md', 'a.md', '']"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Lightweight offline course; intentionally excludes learned models and Chroma.
+numpy>=1.26,<3
+python-frontmatter>=1.1,<2
+PyYAML>=6,<7
+python-dotenv>=1,<2
+rich>=13,<15
+anthropic>=0.40,<1
+pytest>=8,<10
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6.29,<8

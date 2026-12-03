@@ -1,0 +1,34 @@
+[project]
+name = "rag-cake3"
+version = "0.1.0"
+description = "Inspectable retrieval and evaluation over technical Markdown"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "PyYAML>=6.0",
+    "python-frontmatter>=1.1.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+# Optional model and service integrations.
+models = ["sentence-transformers>=3.0.0"]
+chroma = ["chromadb>=0.5.0"]
+generation = ["anthropic>=0.40.0"]
+voyage = ["voyageai>=0.3.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+rag-cake3 = "rag_cake3.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_cake3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
